@@ -102,6 +102,8 @@ export(
 
 S3method(compile, RHuginDomain)
 S3method(plot, RHuginDomain)
+S3method(print, RHuginClassCollection)
+S3method(print, RHuginClass)
 S3method(print, RHuginDomain)
 S3method(propagate, RHuginDomain)
 S3method(simulate, RHuginDomain)
