@@ -1670,12 +1670,16 @@ SEXP RHugin_class_get_first_node(SEXP Sclass)
   class = classPointerFromSEXP(Sclass);
   h_node_t node = NULL;
   node = h_class_get_first_node(class);
-  PROTECT(ret = allocVector(VECSXP, 1));
-  PROTECT(names = allocVector(STRSXP, 1));
-  SET_VECTOR_ELT(ret, 0, R_MakeExternalPtr(node, RHugin_node_tag, R_NilValue));  
-  SET_STRING_ELT(names, 0, mkChar( (char*) h_node_get_name(node)));
-  setAttrib(ret, R_NamesSymbol, names);
-  UNPROTECT(2);
+
+  if(node) {
+    PROTECT(ret = allocVector(VECSXP, 1));
+    PROTECT(names = allocVector(STRSXP, 1));
+    SET_VECTOR_ELT(ret, 0, R_MakeExternalPtr(node, RHugin_node_tag, R_NilValue));
+    SET_STRING_ELT(names, 0, mkChar( (char*) h_node_get_name(node)));
+    setAttrib(ret, R_NamesSymbol, names);
+    UNPROTECT(2);
+  }
+
   return ret;
 }
 
