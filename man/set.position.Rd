@@ -5,16 +5,16 @@
 
 \description{
 Set the display position (x- and y-coordinates) of a node within an RHugin
-domain.  These parameters are used by applications that provide a graphical
+domain or class.  These parameters are used by applications that provide a graphical
 representation of the network layout.
 }
 
 \usage{
-set.position(domain, node, x, y)
+set.position(domainOrClass, node, x, y)
 }
 
 \arguments{
-  \item{domain}{an RHugin domain.}
+  \item{domainOrClass}{an RHugin domain or class.}
   \item{node}{a character string specifying the name of the node whose
     position is to be set.}
   \item{x}{a numeric value specifying the x-coordinate of \code{node}.}
