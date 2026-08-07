@@ -27,7 +27,13 @@ rtools is installed from this website [link](https://cran.r-project.org/bin/wind
 
 It may be required to install the package Rgraphviz by running:
 `install.packages("BiocManager")` and
-`BiocManager::install("Rgraphviz")`
+`BiocManager::install("Rgraphviz")`.
+
+On Linux, the package `stringr` may also be required. It can be installed by running:
+
+```bash
+install.packages("stringr")
+```
 
 ### Not supported
 
@@ -46,7 +52,7 @@ library(RHugin)
 ## Who Maintains RHugin ?
 
 RHugin is currently maintained by Hugin Expert.
-Please visit your website [here](http://www.hugin.com).
+Please visit our website [here](http://www.hugin.com).
 
 ## Who Started developing RHugin ?
 
