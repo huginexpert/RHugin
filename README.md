@@ -4,11 +4,26 @@ RHugin is a middleware built to enable R developers to use the HUGIN API from an
 
 ## Installation
 
+### Dependencies
+
+Before installing RHugin, run the following in an R session to install all required
+R packages (devtools, BiocManager, Rgraphviz and stringr):
+
+```r
+install.packages(c("devtools", "BiocManager", "stringr"))
+BiocManager::install("Rgraphviz")
+```
+
+On Windows, also make sure [Rtools](https://cran.r-project.org/bin/windows/Rtools/)
+is installed and matches your R version, since RHugin is compiled from source.
+
 ### Hugin Developer and Researcher
 
 The newest version of RHugin is now on github instead of r-forge.
 To install the package run:
-`devtools::install_github("huginexpert/rhugin")`
+```r
+devtools::install_github("huginexpert/rhugin")
+```
 
 The master branch should also work for other versions of Hugin.
 
@@ -18,22 +33,6 @@ During installations, a few warnings may show up in the output log. These can sa
 
 To install the package run:
 `devtools::install_github("huginexpert/rhugin@Hugin_lite")`
-
-### Dependencies
-
-Make sure to install installed `devtools` and `rtools`.
-devtools can be installed by running the command `install.packages("devtools")`.
-rtools is installed from this website [link](https://cran.r-project.org/bin/windows/Rtools/)
-
-It may be required to install the package Rgraphviz by running:
-`install.packages("BiocManager")` and
-`BiocManager::install("Rgraphviz")`.
-
-On Linux, the package `stringr` may also be required. It can be installed by running:
-
-```bash
-install.packages("stringr")
-```
 
 ### Not supported
 
