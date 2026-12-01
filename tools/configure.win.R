@@ -58,8 +58,18 @@ if(!length(HuginDll)) {
                          pattern = glob2rx(paste("hugin2", version, "*-x64.dll", sep = "-")),
                          recursive = TRUE, full.names = TRUE)
   if(length(HuginDll)) {
+    # Debug builds carry a 'd' after the compiler tag (e.g. hugin2-8.9-vc10d-x64.dll);
+    # prefer a release DLL and link the newest release compiler tag available.
+    release <- HuginDll[!grepl("-vc[0-9]+d-", basename(HuginDll))]
+    if(length(release))
+      HuginDll <- release
+    tags <- suppressWarnings(as.integer(sub("^.*-vc([0-9]+)-x64[.]dll$", "\\1",
+                                            basename(HuginDll))))
+    if(all(is.na(tags)))
+      tags[] <- 0L
+    HuginDll <- HuginDll[which.max(tags)]
     dllName <- basename(HuginDll[1])
-    cat(paste("DLL", dllName, "found (does not match compiler tag", compilerID, ")\n"))
+    cat(paste("DLL", dllName, "found\n"))
   }
 }
 
