@@ -51,6 +51,21 @@ HuginIncludeDir <- file.path(HuginCHDEDir, "Include")
 dllName <- paste("hugin2", version, compilerID, "x64.dll", sep = "-")
 HuginDll <- list.files(HuginCHDEDir, pattern = glob2rx(dllName),
                        recursive = TRUE, full.names = TRUE)
+
+# accept any hugin2-<version>-*-x64.dll and use its real name instead.
+if(!length(HuginDll)) {
+  HuginDll <- list.files(HuginCHDEDir,
+                         pattern = glob2rx(paste("hugin2", version, "*-x64.dll", sep = "-")),
+                         recursive = TRUE, full.names = TRUE)
+  if(length(HuginDll)) {
+    dllName <- basename(HuginDll[1])
+    cat(paste("DLL", dllName, "found (does not match compiler tag", compilerID, ")\n"))
+  }
+}
+
+if(!length(HuginDll))
+  stop("Hugin DLL matching '", dllName, "' not found under ", HuginCHDEDir)
+
 HuginDllDir <- dirname(HuginDll)
 
 if(dir.exists(d <- file.path("src", "HuginDll")))
